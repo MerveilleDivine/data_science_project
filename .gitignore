@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+reports/
+*final_project.pdf
+*final_report*
+.DS_Store
+
+# Course deliverables are submitted separately, outside this repository.
+*.pdf
+*.pptx
+*defense_guide*
+*presentation_notes*

@@ -1,0 +1,54 @@
+[
+  {
+    "algorithm":"Logistic regression",
+    "information_set":"A",
+    "mean_macro_f1":0.4922639092,
+    "sd_macro_f1":0.0162625932,
+    "fold_scores":[
+      0.5078598848,
+      0.5116248137,
+      0.4669793908,
+      0.4904440554,
+      0.4844114011
+    ]
+  },
+  {
+    "algorithm":"Logistic regression",
+    "information_set":"B",
+    "mean_macro_f1":0.6307872543,
+    "sd_macro_f1":0.0164931133,
+    "fold_scores":[
+      0.6395140387,
+      0.6567037171,
+      0.6302321788,
+      0.6176791747,
+      0.6098071623
+    ]
+  },
+  {
+    "algorithm":"Random forest",
+    "information_set":"A",
+    "mean_macro_f1":0.4933701145,
+    "sd_macro_f1":0.0171518188,
+    "fold_scores":[
+      0.5185340598,
+      0.5046851648,
+      0.4734751133,
+      0.4944681232,
+      0.4756881114
+    ]
+  },
+  {
+    "algorithm":"Random forest",
+    "information_set":"B",
+    "mean_macro_f1":0.6333772614,
+    "sd_macro_f1":0.0213344835,
+    "fold_scores":[
+      0.6367417214,
+      0.6376403862,
+      0.6628647109,
+      0.633367447,
+      0.5962720415
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "rows": 4424,
+  "columns_including_target": 37,
+  "candidate_features": 36,
+  "empty_cells": 0,
+  "exact_duplicate_rows": 0,
+  "duplicate_feature_rows": 0,
+  "target_counts": {
+    "Dropout": 1421,
+    "Enrolled": 794,
+    "Graduate": 2209
+  },
+  "coded_unknown_or_blank": {
+    "mother_s_qualification": 130,
+    "father_s_qualification": 112,
+    "mother_s_occupation": 17,
+    "father_s_occupation": 19
+  },
+  "first_semester_zero_enrolled": 180,
+  "first_semester_zero_grade": 718,
+  "first_semester_approved_above_enrolled": 0,
+  "raw_sha256": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae"
+}

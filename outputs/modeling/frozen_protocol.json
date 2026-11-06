@@ -1,0 +1,17 @@
+{
+  "frozen_at_utc": "2026-11-06T03:06:37.422452+00:00",
+  "selected_on": "development set A only",
+  "selected_parameters": {
+    "Logistic regression": {
+      "C": 0.1,
+      "class_weight": "balanced"
+    },
+    "Random forest": {
+      "class_weight": "balanced",
+      "max_depth": 8,
+      "min_samples_leaf": 1
+    }
+  },
+  "fingerprint": "bb6fa849d2e804cc9eedd9b73fd4db779e5d70121d3311c38d5a41e60812699b",
+  "holdout_evaluated": false
+}

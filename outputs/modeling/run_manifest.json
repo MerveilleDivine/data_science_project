@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "recorded_run": {
+    "record_kind": "preserved_pre_refactor_run",
+    "recorded_fingerprint": "bb6fa849d2e804cc9eedd9b73fd4db779e5d70121d3311c38d5a41e60812699b",
+    "original_signature_verified_before_refactor": true,
+    "recorded_source_sha256": {
+      "src/modeling.py": "a9508849d225779273d166a739b880bdeab780d9ce4080127b7a14c2c898b1ab",
+      "src/project_data.py": "5df761b1825c75c1b6bd9a42980f68e3243ab9d113d85bb12609471e0e9ee6b1"
+    },
+    "original_artifact_sha256": {
+      "results.json": "32e9b841d22daf6d34f603c4721341bbbe1f2553365deb87589d771bcc61b156",
+      "frozen_protocol.json": "30b79ff0cbddcdb06180c4b5a22bf9a40f1c8edadd32d17a31e6e83d2c330170",
+      "parameter_search.json": "41fb2180da3b4ff8ab5e7b59ca8697c149e8ed1918db9bfca824a26179bd84cb",
+      "development_validation.json": "ce4e1aca55a3d857fa1e6f399ea7931956d29bfb1666ba23e16ff6b796f71749",
+      "validation_permutation_importance.csv": "242b5f56045686034a900124d594b1e47edd58b5f09829586f229b7c743fb674",
+      "holdout_metrics.csv": "d999c0775e68c33fd34faa69fd0f4489ca3abb4392f52226ab64cb5e86e6cfc8",
+      "paired_comparisons.csv": "a6bdfad77952cd77a6edc69d1ee0c8e6e32b9eeea3bc48fe90c9b853b0a9d525",
+      "holdout_predictions.csv": "6bb7ff7f867fa4ac866cd4363ea4bedbd47f019b1ab2cfc35ca2429624c58de4"
+    },
+    "recorded_environment": {
+      "python": "3.12.14",
+      "sklearn": "1.8.0",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3"
+    },
+    "note": "Original result and freeze files are preserved; reviewed source did not produce those original bytes. Verification recomputes metrics and bootstrap from preserved predictions, without retraining."
+  },
+  "run_status": {
+    "holdout_evaluated": true,
+    "completed_at_utc": "2026-11-06T03:06:46.662811+00:00",
+    "original_freeze_at_utc": "2026-11-06T03:06:37.422452+00:00",
+    "freeze_status_meaning": "Any holdout_evaluated=false in frozen_protocol.json describes the moment before evaluation; it is preserved as historical evidence."
+  },
+  "verification": {
+    "verified_at_utc": "2026-11-06T14:17:25.460754+00:00",
+    "scope": "primary hashes; source rows; metrics; reports; matrices; folds; search grid and selected winners",
+    "bootstrap_recomputed": true,
+    "model_training_during_numerical_checks": false,
+    "separate_frozen_pipeline_reproduction": {
+      "checks": [
+        {
+          "algorithm": "Logistic regression",
+          "information_set": "A",
+          "predictions_identical": 885
+        },
+        {
+          "algorithm": "Logistic regression",
+          "information_set": "B",
+          "predictions_identical": 885
+        },
+        {
+          "algorithm": "Random forest",
+          "information_set": "A",
+          "predictions_identical": 885
+        },
+        {
+          "algorithm": "Random forest",
+          "information_set": "B",
+          "predictions_identical": 885
+        }
+      ],
+      "scope": "Fit selected settings only; compare recorded predictions; no tuning or output replacement."
+    },
+    "implementation_sha256": {
+      "src/modeling.py": "dab9c792b63aab1075480ba7627340c73a117b4ab865da6b6c6648aa8cebf105",
+      "src/project_data.py": "63eb8f12724bacd5498f0f98e2b6fce6434ecb0ef48ee872494f686cc6bedba6"
+    },
+    "environment": {
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0",
+      "joblib": "1.5.3",
+      "threadpoolctl": "3.6.0"
+    },
+    "environment_compatibility": "Python major.minor must match; all recorded modeling package versions must match exactly."
+  },
+  "protocol": {
+    "information_sets": {
+      "A": [
+        "application_mode",
+        "course",
+        "daytime_evening_attendance",
+        "previous_qualification",
+        "application_order",
+        "previous_qualification_grade",
+        "admission_grade",
+        "age_at_enrollment"
+      ],
+      "B": [
+        "application_mode",
+        "course",
+        "daytime_evening_attendance",
+        "previous_qualification",
+        "application_order",
+        "previous_qualification_grade",
+        "admission_grade",
+        "age_at_enrollment",
+        "curricular_units_1st_sem_credited",
+        "curricular_units_1st_sem_enrolled",
+        "curricular_units_1st_sem_evaluations",
+        "curricular_units_1st_sem_approved",
+        "curricular_units_1st_sem_grade",
+        "curricular_units_1st_sem_without_evaluations"
+      ]
+    },
+    "categorical_fields": [
+      "application_mode",
+      "course",
+      "daytime_evening_attendance",
+      "previous_qualification"
+    ],
+    "class_order": [
+      "Dropout",
+      "Enrolled",
+      "Graduate"
+    ],
+    "parameter_grids": {
+      "Logistic regression": {
+        "C": [
+          0.1,
+          1,
+          10
+        ],
+        "class_weight": [
+          null,
+          "balanced"
+        ]
+      },
+      "Random forest": {
+        "max_depth": [
+          8,
+          16,
+          null
+        ],
+        "min_samples_leaf": [
+          1,
+          3,
+          5
+        ],
+        "class_weight": [
+          null,
+          "balanced"
+        ]
+      }
+    },
+    "random_state": 2026,
+    "validation": "five shuffled stratified folds; stored source-row IDs",
+    "selection": "A only; mean macro-F1 descending, SD then grid order ascending",
+    "preprocessing": "fold-local one-hot; unknown ignored; logistic numeric standardization",
+    "logistic_regression": {
+      "solver": "lbfgs",
+      "max_iter": 2000
+    },
+    "random_forest": {
+      "n_estimators": 300,
+      "n_jobs": 1
+    },
+    "permutation_importance": {
+      "scoring": "f1_macro",
+      "n_repeats": 3
+    },
+    "bootstrap": {
+      "replicates": 1000,
+      "sampling": "paired rows within observed true-class strata",
+      "interval": "percentile 2.5 and 97.5; fixed fitted models"
+    }
+  },
+  "input_sha256": {
+    "data/raw/data.csv": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae",
+    "data/splits/split_manifest.json": "eaf0ea616eec6ad53ea868b279debf60f3f44d95580e4b9b5ef8f080ff4af396",
+    "data/splits/development_cv_folds.csv": "bf8d22f0f226b5d8d5488f5dd9b423e1057cbb61f60136df990fc546e303d791"
+  },
+  "primary_artifact_sha256": {
+    "results.json": "32e9b841d22daf6d34f603c4721341bbbe1f2553365deb87589d771bcc61b156",
+    "frozen_protocol.json": "30b79ff0cbddcdb06180c4b5a22bf9a40f1c8edadd32d17a31e6e83d2c330170",
+    "parameter_search.json": "41fb2180da3b4ff8ab5e7b59ca8697c149e8ed1918db9bfca824a26179bd84cb",
+    "development_validation.json": "ce4e1aca55a3d857fa1e6f399ea7931956d29bfb1666ba23e16ff6b796f71749",
+    "validation_permutation_importance.csv": "242b5f56045686034a900124d594b1e47edd58b5f09829586f229b7c743fb674",
+    "holdout_metrics.csv": "d999c0775e68c33fd34faa69fd0f4489ca3abb4392f52226ab64cb5e86e6cfc8",
+    "paired_comparisons.csv": "a6bdfad77952cd77a6edc69d1ee0c8e6e32b9eeea3bc48fe90c9b853b0a9d525",
+    "holdout_predictions.csv": "6bb7ff7f867fa4ac866cd4363ea4bedbd47f019b1ab2cfc35ca2429624c58de4"
+  },
+  "presentation_artifacts": {
+    "included_in_primary_hashes": false,
+    "regeneration": "Execute notebook 02 after primary verification; no model fitting is required.",
+    "paths": [
+      "per_class_metrics.csv",
+      "mean_validation_importance.csv",
+      "figures/"
+    ]
+  }
+}
