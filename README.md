@@ -1,73 +1,46 @@
-# Student Dropout and Academic Success
+# Predicting student dropout and academic success
 
-**Mervine Muganguzi | KTU Data Science Project | Started 3 November 2026; updated 6 November 2026**
+Mervine Muganguzi · Kaunas University of Technology
 
-This project compares student outcome predictions using eight enrollment fields with predictions that also include six first-semester performance fields. The outcomes are `Dropout`, `Enrolled`, and `Graduate` at the nominal end of a course.
+I compared predictions made at enrollment with predictions that also use first-semester results. The dataset covers 4,424 students at the Polytechnic Institute of Portalegre in Portugal. Each record has one of three outcomes at the end of the usual course duration: Dropout, Enrolled or Graduate.
 
-## Research and results
+## Results
 
-The completed analysis uses 3,539 development students and 885 held-out students. Five fixed development folds select settings on enrollment set A. Each algorithm retains those settings for set B, so the paired comparisons isolate the added fields under common settings.
+Both models improved with semester results. Most of the random forest’s gain in correct predictions came from graduates. Of the 153 additional correct classifications, 105 were graduates, 31 were students who dropped out and 17 were still enrolled.
 
-| Classifier | A: enrollment macro-F1 | B: enrollment plus semester one macro-F1 | Paired gain and descriptive 95% interval |
-| --- | ---: | ---: | --- |
+| Model | Enrollment (A) | With semester results (B) | Gain in macro-F1 (95% interval) |
+| --- | ---: | ---: | ---: |
 | Logistic regression | 0.505 | 0.645 | 0.140 [0.104, 0.178] |
 | Random forest | 0.497 | 0.654 | 0.157 [0.120, 0.193] |
 
-The majority baseline scores 0.222. Both algorithms improve after adding semester-one records, while Enrolled remains the hardest outcome by recall. The paired bootstrap intervals condition on these fitted models and observed class counts. Individual withdrawal dates are absent, so the additional-information comparison is retrospective.
+The majority baseline scored 0.222. I selected settings on eight enrollment variables using five folds of the 3,539 development records. I kept those settings fixed when adding six semester variables. The intervals come from 1,000 paired bootstrap samples of the same 885 test students, stratified by outcome.
 
-![Holdout macro-F1 comparison](outputs/modeling/figures/holdout_macro_f1.png)
+![Test macro-F1 by model and feature set](outputs/modeling/figures/holdout_macro_f1.png)
 
-The notebooks, source, fixed splits, predictions, numerical records, field definitions, and integrity tests are included. The final report and presentation are distributed separately for course submission.
+## Which students did both models miss?
 
-## Open the project
+Of 564 test students who passed more than 75% of their units, 67 dropped out. Both semester models missed [58 of those 67 cases](outputs/dropout_analysis/shared_misses.csv).
 
-The project supports Python 3.12.x with the package versions in `requirements.txt`. Verification accepts Python patch-version differences within 3.12; the numerical package versions must match the pins. Clone or extract the complete folder before opening the notebooks. Byte-preserving Git attributes protect the recorded checksums on Windows and other platforms.
+That observation led to a separate experiment. I used the 2,210 development students in the same pass band and ranked them by dropout score. If staff could review 20% of records, adding semester results would put 127 dropout cases on the list, up from 104. Among students who passed every unit, the count fell from 40 to 30.
 
-From the project folder, create a virtual environment. On Windows, select Python 3.12 explicitly:
+![Change in dropout cases identified when adding semester results at four review capacities](outputs/dropout_analysis/review_capacity.png)
 
-```bat
-py -3.12 -m venv .venv
-```
+Dots show the original folds. Each line spans the results of 20 alternative five-fold splits. The [analysis notes](docs/dropout_analysis.md) explain the selection rules, comparison groups and limits. The dataset has no withdrawal dates, so we cannot tell whether students were still attending when semester results became available.
 
-On macOS/Linux:
+## Reproduce the results
 
-```bash
-python3.12 -m venv .venv
-```
-
-Activate the environment on Windows:
-
-```bat
-.venv\Scripts\activate
-```
-
-Or on macOS/Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-Install the packages and launch Jupyter:
+Use Python 3.12 from the repository root. Activate a virtual environment and run:
 
 ```bash
 python -m pip install -r requirements.txt
-python -m jupyterlab
-```
-
-Open `notebooks/01_data_audit_and_exploration.ipynb` and run its cells in order. The dataset is included, so the notebook can run without downloading it again.
-
-Then open `notebooks/02_modeling_and_evaluation.ipynb`. It verifies and displays the completed experiment, explains the pipelines, and regenerates the result figures. It does not train models when opened or run.
-
-Verify the recorded numerical results, including the paired bootstrap intervals:
-
-```bash
 python -m src.modeling --verify
+python -m src.dropout_analysis
 python -m unittest discover -s tests -v
 ```
 
-The primary experiment record is protected by `outputs/modeling/run_manifest.json`. Verification checks its files, source/data/split hashes, protocol, runtime versions, and agreement with the saved predictions. A missing or changed primary file stops reuse with an explicit error. Notebook-generated tables and charts can be rebuilt from the verified record.
+The verification command checks the recorded predictions, input files, model settings and bootstrap intervals. The next command regenerates the [exploratory tables and figure](outputs/dropout_analysis/).
 
-To deliberately reproduce the complete computation, use `python -m src.modeling --rerun`. This replaces the local modeling outputs and uses the same fixed holdout; it does not create a new independent evaluation. The included original run has been preserved through this documentation and code review. Its historical source fingerprint is retained, while the manifest separately records the reviewed implementation and the independent numerical checks. The `holdout_evaluated: false` field in the original freeze file describes the moment before evaluation; the manifest records the completed run status.
+To refit the original classifiers, run `python -m src.modeling --rerun` before the commands above, after installing dependencies. This overwrites the local model outputs using the same split. Run `python -m jupyterlab` to explore the two notebooks in order.
 
 ## Project files
 
@@ -75,6 +48,7 @@ To deliberately reproduce the complete computation, use `python -m src.modeling 
 | --- | --- |
 | `notebooks/01_data_audit_and_exploration.ipynb` | Executed initial exploration with explanations and charts |
 | `notebooks/02_modeling_and_evaluation.ipynb` | Executed modeling, evaluation, and interpretation |
+| `src/dropout_analysis.py` | Paired errors, course comparisons and review lists |
 | `src/modeling.py` | Reproducible search, matched comparisons, importance, and final evaluation |
 | `outputs/modeling/` | Frozen protocol, search results, predictions, metrics, and figures |
 | `src/project_data.py` | Loading, audit, feature policy, and fixed split |
@@ -90,20 +64,8 @@ To deliberately reproduce the complete computation, use `python -m src.modeling 
 | `tests/` | Recorded-run integrity and failure-case checks |
 | `outputs/` | Reproducible audit tables and development-data charts |
 
-## Evaluation rules
-
-Use identical rows and validation folds for both information sets. Fit transformations inside each cross-validation training fold. Select settings using enrollment set A on development data and retain them for set B. Evaluate the frozen comparisons on the holdout once. Tuning scores are model-selection scores; the holdout provides final evaluation. Macro-F1 is the main score, with per-class recall, precision, F1, and a confusion matrix.
-
-The semester-one comparison is retrospective. Dropout dates and semester-one enrollment status are unavailable, so this file cannot validate a live early-warning system.
-
 ## Dataset attribution
 
 Realinho, V., Vieira Martins, M., Machado, J., & Baptista, L. (2021). *Predict Students' Dropout and Academic Success* [Dataset]. UCI Machine Learning Repository. <https://doi.org/10.24432/C5MC89>.
 
 Dataset page: <https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success>. The dataset is distributed under **CC BY 4.0**. Source values are unchanged; column names are normalized when loaded. Full references appear in `docs/research_notes.md`.
-
-## Course submission
-
-The final report is named `mervine_muganguzi_final_project.pdf` and includes this repository link. The report is submitted separately and excluded from Git. The presentation is prepared for 7-10 minutes. No lecturer template was supplied; the report follows a standard academic structure aligned with the published assessment criteria.
-
-The final report, slide deck, speaking script, and personal defense guide are deliberately stored outside this code repository. Delivery to the course platform and the live class presentation remain student actions.

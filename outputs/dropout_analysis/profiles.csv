@@ -1,0 +1,11 @@
+field,value,Dropout,Enrolled,Graduate
+age_25_or_older,False,176,263,1356
+age_25_or_older,True,84,75,256
+tuition_fees_up_to_date,False,70,20,20
+tuition_fees_up_to_date,True,190,318,1592
+debtor,False,194,306,1543
+debtor,True,66,32,69
+scholarship_holder,False,213,284,983
+scholarship_holder,True,47,54,629
+daytime_evening_attendance,False,25,36,150
+daytime_evening_attendance,True,235,302,1462

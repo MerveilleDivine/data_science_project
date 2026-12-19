@@ -1,0 +1,7 @@
+model,outcome,corrected,lost,both_wrong,both_correct
+Logistic regression,Dropout,47,28,81,128
+Logistic regression,Enrolled,37,19,55,48
+Logistic regression,Graduate,124,25,65,228
+Random forest,Dropout,57,26,79,122
+Random forest,Enrolled,38,21,50,50
+Random forest,Graduate,133,28,63,218

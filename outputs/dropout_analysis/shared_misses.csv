@@ -1,0 +1,6 @@
+pass_rate,students,dropouts,shared_misses
+0–25%,128,113,0
+>25–50%,55,40,7
+>50–75%,104,47,25
+>75–100%,564,67,58
+No units,34,17,0
