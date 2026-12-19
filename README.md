@@ -27,6 +27,13 @@ That observation led to a separate experiment. I used the 2,210 development stud
 
 Dots show the original folds. Each line spans the results of 20 alternative five-fold splits. The [analysis notes](docs/dropout_analysis.md) explain the selection rules, comparison groups and limits. The dataset has no withdrawal dates, so we cannot tell whether students were still attending when semester results became available.
 
+## Where to start
+
+1. Open `notebooks/01_data_audit_and_exploration.ipynb` to see the data checks and dropout rates.
+2. Open `notebooks/02_modeling_and_evaluation.ipynb` to compare the models and inspect their errors.
+3. Run `python check_predictions.py` from this folder to fit the four selected models and compare their predictions with the saved labels. This skips the parameter search.
+4. See `src/dropout_analysis.py` for the follow-up experiment. The results are in `outputs/dropout_analysis/`.
+
 ## Reproduce the results
 
 Use Python 3.12 from the repository root. Activate a virtual environment and run:
@@ -40,7 +47,7 @@ python -m unittest discover -s tests -v
 
 The verification command checks the recorded predictions, input files, model settings and bootstrap intervals. The next command regenerates the [exploratory tables and figure](outputs/dropout_analysis/).
 
-To refit the original classifiers, run `python -m src.modeling --rerun` before the commands above, after installing dependencies. This overwrites the local model outputs using the same split. Run `python -m jupyterlab` to explore the two notebooks in order.
+To repeat the full search over 24 configurations, run `python -m src.modeling --rerun` after installing the dependencies. This replaces the local results and uses the same test students. Run `python -m jupyterlab` to open the notebooks.
 
 ## Project files
 

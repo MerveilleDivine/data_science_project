@@ -85,22 +85,10 @@ Permutation importance uses validation data, with three permutations per field i
 | Data preparation | Preserved source, field policy, fixed split/folds, and fitted preprocessing pipelines | Completed |
 | Modeling | Baseline, logistic regression, and forest comparisons | Completed |
 | Evaluation | Class errors, paired uncertainty, and holdout comparison | Completed |
-| Deployment | Reproducible GitHub analysis, separate final report, and class presentation | Deliverables prepared; course upload and live presentation remain |
+| Deployment | Publish the code and results | The repository includes the data, saved predictions and instructions for repeating the analysis. |
 
-CRISP-DM is iterative [7]. In this project, deployment consists of making the analysis reproducible and communicating its findings. The analysis package records the completed data and modeling stages. The final report follows a standard academic structure because no lecturer template was supplied. The presentation is prepared for 7-10 minutes. The report remains outside the code repository.
+The prediction errors led to a second question. Which students would appear on a review list if the university could contact only a fraction of them? [The follow-up analysis](dropout_analysis.md) describes the separate ranking experiment.
 
 ## Risks and limits
 
 The data are historical and drawn from one institution. Results cannot establish performance at KTU or among current students. Neither individual outcome dates nor cohort identifiers are available for a valid future-cohort test. Semester-one records may reflect a withdrawal that already occurred, so set B provides a retrospective comparison rather than evidence of prospective early-warning value. `Enrolled` is an observed status, not an eventual outcome. Upstream source cleaning has already occurred; this project reports its own audit separately.
-
-## Assessment and submission
-
-| Criterion | Weight | Evidence |
-| --- | --- | --- |
-| Documentation | 20% | Source, context, attribution, data dictionary, and project plan |
-| Report | 30% | Hypotheses, expected results, CRISP-DM, sequential methods, and visualizations |
-| Methods explanation | 20% | Purpose and mathematical foundations of preprocessing, models, and metrics |
-| Interpretation | 20% | Class errors, uncertainty, findings, and limitations |
-| GitHub | 10% | Code, README, dependencies, and reproducible outputs |
-
-The final report filename is `mervine_muganguzi_final_project.pdf`. It will include the GitHub repository URL. The report itself will be submitted separately and excluded from the repository. References are listed in `research_notes.md`.
